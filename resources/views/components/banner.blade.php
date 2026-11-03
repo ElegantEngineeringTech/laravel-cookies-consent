@@ -6,7 +6,7 @@
 ])
 
 <div wire:ignore
-    {{ $attributes->class(['fixed bottom-0 right-0 z-50 flex max-h-screen w-full max-w-full flex-col p-4 md:w-96']) }}
+    {{ $attributes->class(['fixed bottom-0 right-0 z-50 flex max-h-dvh w-full max-w-full flex-col p-4 md:w-96']) }}
     x-data="{
         expanded: false,
         show: false,
