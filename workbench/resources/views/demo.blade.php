@@ -5,6 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" />
     {{ Vite::useHotFile('vendor/cookies-consent/cookies-consent.hot')->useBuildDirectory('vendor/cookies-consent')->withEntryPoints('workbench/resources/css/demo.css') }}
 
     @cookiesConsentScripts
@@ -36,22 +38,18 @@
     }">
 
         <div class="*:has-checked:shadow-sm mx-auto flex w-min rounded-lg bg-zinc-200 p-1 *:rounded-md">
-            <x-kit::button color-checked="white">
-                <x-slot:input>
-                    <input type="radio" name="segment" :value="0" x-model="dark" />
-                </x-slot:input>
-                <x-slot:icon>
+            <x-kit::button tag="label" color="transparent" color-checked="white">
+                <input type="radio" name="segment" :value="0" x-model="dark" />
+                <x-kit::button.icon>
                     <iconify-icon icon="lucide:sun"></iconify-icon>
-                </x-slot:icon>
+                </x-kit::button.icon>
             </x-kit::button>
 
-            <x-kit::button color-checked="white">
-                <x-slot:input>
-                    <input type="radio" name="segment" :value="1" x-model="dark" />
-                </x-slot:input>
-                <x-slot:icon>
+            <x-kit::button tag="label" color="transparent" color-checked="white">
+                <input type="radio" name="segment" :value="1" x-model="dark" />
+                <x-kit::button.icon>
                     <iconify-icon icon="lucide:moon"></iconify-icon>
-                </x-slot:icon>
+                </x-kit::button.icon>
             </x-kit::button>
         </div>
 

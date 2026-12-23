@@ -3,6 +3,7 @@
 @props([
     'cookies' => CookiesConsent::getDefinition(),
     'policy' => config('cookies-consent.policy'),
+    'variant' => 'solid',
 ])
 
 <div wire:ignore
@@ -49,25 +50,25 @@
                 @endif
             </p>
             <div class="grid grid-cols-2 gap-1">
-                <x-kit::button color="white" class="justify-center rounded-md font-semibold ring-1 ring-inset"
-                    x-on:click="acceptEssentials">
-                    {{ __('cookies-consent::cookies.accept_required') }}
+                <x-kit::button color="white" :variant="$variant"
+                    class="justify-center rounded-md font-semibold ring-1 ring-inset" x-on:click="acceptEssentials">
+                    <x-kit::button.content>{{ __('cookies-consent::cookies.accept_required') }}</x-kit::button.content>
                 </x-kit::button>
 
-                <x-kit::button color="black" class="justify-center rounded-md font-semibold ring-1 ring-inset"
-                    x-on:click="acceptAll">
-                    {{ __('cookies-consent::cookies.accept_all') }}
+                <x-kit::button color="black" :variant="$variant"
+                    class="justify-center rounded-md font-semibold ring-1 ring-inset" x-on:click="acceptAll">
+                    <x-kit::button.content>{{ __('cookies-consent::cookies.accept_all') }}</x-kit::button.content>
                 </x-kit::button>
 
-                <x-kit::button color="white" x-show="!expanded" x-bind:aria-expanded="expanded"
+                <x-kit::button color="white" :variant="$variant" x-show="!expanded" x-bind:aria-expanded="expanded"
                     class="col-span-2 justify-center rounded-md font-semibold ring-1 ring-inset"
                     x-on:click="expanded = !expanded">
-                    {{ __('cookies-consent::cookies.customize') }}
+                    <x-kit::button.content>{{ __('cookies-consent::cookies.customize') }}</x-kit::button.content>
                 </x-kit::button>
 
-                <x-kit::button color="black" x-show="expanded" x-cloak
+                <x-kit::button color="black" :variant="$variant" x-show="expanded" x-cloak
                     class="col-span-2 justify-center rounded-md font-semibold ring-1 ring-inset" x-on:click="save">
-                    {{ __('cookies-consent::cookies.save') }}
+                    <x-kit::button.content>{{ __('cookies-consent::cookies.save') }}</x-kit::button.content>
                 </x-kit::button>
             </div>
         </div>
@@ -114,9 +115,9 @@
                 @endforeach
             </div>
             <div class="border-t border-gray-200 p-4 dark:border-white/20">
-                <x-kit::button color="black" class="w-full justify-center rounded-md font-semibold ring-1 ring-inset"
-                    x-on:click="save">
-                    {{ __('cookies-consent::cookies.save') }}
+                <x-kit::button color="black" :variant="$variant"
+                    class="w-full justify-center rounded-md font-semibold ring-1 ring-inset" x-on:click="save">
+                    <x-kit::button.content>{{ __('cookies-consent::cookies.save') }}</x-kit::button.content>
                 </x-kit::button>
             </div>
 
